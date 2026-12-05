@@ -1,0 +1,42 @@
+[System]
+Name='Room_Cooling'
+Type='mamdani'
+Version=2.0
+NumInputs=2
+NumOutputs=1
+NumRules=4
+AndMethod='min'
+OrMethod='max'
+ImpMethod='min'
+AggMethod='max'
+DefuzzMethod='centroid'
+
+[Input1]
+Name='Temperature'
+Range=[0 40]
+NumMFs=3
+MF1='Cool':'trapmf',[0 0 16 22]
+MF2='Comfortable':'trimf',[18 23 28]
+MF3='Hot':'trapmf',[24 30 40 40]
+
+[Input2]
+Name='Humidity'
+Range=[0 100]
+NumMFs=3
+MF1='Dry':'trapmf',[0 0 30 50]
+MF2='Normal':'trimf',[30 50 70]
+MF3='Humid':'trapmf',[50 70 100 100]
+
+[Output1]
+Name='FanSpeed'
+Range=[0 100]
+NumMFs=3
+MF1='Low':'trapmf',[0 0 15 30]
+MF2='Medium':'trimf',[20 50 80]
+MF3='High':'trapmf',[60 100 100 100]
+
+[Rules]
+1 0, 1 (1) : 1
+2 3, 2 (1) : 1
+3 0, 3 (1) : 1
+2 -3, 1 (1) : 1
